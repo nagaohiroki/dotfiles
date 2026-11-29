@@ -1,10 +1,5 @@
 return {
   {
-    "mhinz/vim-signify",
-    event = { "BufReadPre", "BufNewFile" },
-    init = function() vim.g.signify_update_on_bufenter = 1 end,
-  },
-  {
     "kana/vim-altr",
     ft = { "c", "cpp" },
     config = function()
@@ -23,6 +18,11 @@ return {
     "tpope/vim-fugitive",
     cmd = { "G", "Gread" },
     keys = { { "<leader>d", "<cmd>Gvdiffsplit<CR>" } }
+  },
+  {
+    "lewis6991/gitsigns.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {}
   },
   {
     "folke/lazydev.nvim",
