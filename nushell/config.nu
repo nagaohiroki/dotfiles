@@ -16,10 +16,14 @@
 # You can also pretty-print and page through the documentation for configuration
 # options using:
 #     config nu --doc | nu-highlight | less -R
-$env.config = { show_banner: false }
-source starship.nu
-source zoxide.nu
+if (which starship | is-not-empty) {
+    source starship.nu
+}
+if (which z | is-not-empty) {
+    source zoxide.nu
+}
 source cargo.nu
+$env.config = { show_banner: false }
 $env.config.shell_integration.osc133 = false
 def "update-all" [] {
     git -C ("~/dotfiles" | path expand) pull
