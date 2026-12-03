@@ -117,7 +117,10 @@ return {
   },
   {
     "folke/snacks.nvim",
-    opts = { picker = { layout = { preview = false } } },
+    opts = {
+      explorer = { enabled = true },
+      picker = { layout = { preview = false }, }
+    },
     keys = {
       { "<leader>f", function() Snacks.picker.files({ hidden = true }) end },
       { "<leader>r", function() Snacks.picker.grep_word({ hidden = true }) end },
