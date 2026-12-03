@@ -40,3 +40,8 @@ def "update-all" [] {
         uv tool upgrade --all
     }
 }
+if (which mise | is-not-empty) {
+    let mise_path = $nu.home-dir | path join mise.nu
+    ^mise activate nu | save $mise_path --force
+    use $mise_path
+}

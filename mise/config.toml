@@ -1,5 +1,6 @@
 [tools]
 uv = "latest"
+neovim = "latest"
 starship = "latest"
 ripgrep = "latest"
 zoxide = "latest"
@@ -13,15 +14,13 @@ extras = "https://github.com"
 
 [bootstrap.packages]
 nushell = { names = { brew = "nushell", scoop = "nu" } }
-neovim = { names = { brew = "neovim", scoop = "neovim" } }
 rustup = { names = { brew = "rustup", scoop = "rustup" } }
 wezterm = { names = { brew-cask = "wezterm", scoop = "wezterm" } }
 krita = { names = { brew-cask = "krita", scoop = "krita" } }
 blender = { names = { brew-cask = "blender", scoop = "blender" } }
 
 [bootstrap.dotfiles]
-repo = "https://github.com"
-path = "~/.dotfiles"
+path = "~/dotfiles"
 
 [bootstrap.dotfiles.links]
 "~/.config/wezterm" = { src = "wezterm", os = ["macos"] }
