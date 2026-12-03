@@ -8,13 +8,13 @@ brew install --cask blender
 brew install --cask krita
 brew install git
 brew install nushell
+brew install rustup
 brew install neovim
 brew install uv
 brew install starship
 brew install ripgrep
 brew install zoxide
 brew install fzf
-brew install rustup
 brew install fd
 uv tool install basedpyright
 uv tool install ruff
