@@ -29,7 +29,6 @@ if ($nu.os-info.name == "macos") {
 $env.EDITOR = "nvim"
 $env.buffer_editor = "nvim"
 $env.config = { show_banner: false }
-$env.config.shell_integration.osc133 = false
 let autoload_dir = ($nu.data-dir | path join "vendor/autoload")
 mkdir $autoload_dir
 if (which starship | is-not-empty) {
