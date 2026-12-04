@@ -16,13 +16,6 @@
 # You can also pretty-print and page through the documentation for configuration
 # options using:
 #     config nu --doc | nu-highlight | less -R
-if (which starship | is-not-empty) {
-    source starship.nu
-}
-if (which z | is-not-empty) {
-    source zoxide.nu
-}
-source cargo.nu
 $env.config = { show_banner: false }
 $env.config.shell_integration.osc133 = false
 def "update-all" [] {
@@ -40,8 +33,14 @@ def "update-all" [] {
         uv tool upgrade --all
     }
 }
+let autoload_dir = ($nu.data-dir | path join "vendor/autoload")
+mkdir $autoload_dir
+if (which starship | is-not-empty) {
+  ^starship init nu | save -f ($autoload_dir | path join "starship.nu")
+}
+if (which zoxide | is-not-empty) {
+  ^zoxide init nushell | save -f ($autoload_dir | path join "zoxide.nu")
+}
 if (which mise | is-not-empty) {
-    let mise_path = $nu.home-dir | path join mise.nu
-    ^mise activate nu | save $mise_path --force
-    use $mise_path
+  ^mise activate nu | save -f ($autoload_dir | path join "mise.nu")
 }
