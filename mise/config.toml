@@ -8,20 +8,3 @@ fzf = "latest"
 fd = "latest"
 "pipx:ruff" = "latest"
 "pipx:basedpyright" = "latest"
-
-[bootstrap.scoop.buckets]
-extras = "https://github.com"
-
-[bootstrap.packages]
-nushell = { names = { brew = "nushell", scoop = "nu" } }
-rustup = { names = { brew = "rustup", scoop = "rustup" } }
-wezterm = { names = { brew-cask = "wezterm", scoop = "wezterm" } }
-krita = { names = { brew-cask = "krita", scoop = "krita" } }
-blender = { names = { brew-cask = "blender", scoop = "blender" } }
-
-[bootstrap.dotfiles]
-path = "~/dotfiles"
-
-[bootstrap.dotfiles.links]
-"~/.config/wezterm" = { src = "wezterm", os = ["macos"] }
-"~/.zshenv" = { src = ".zshenv", os = ["macos"] }
