@@ -1,7 +1,7 @@
 #!/bin/zsh
 mkdir -p ~/.config
 ln -sf ~/dotfiles/wezterm ~/.config/wezterm
-ln -sf ~/dotfiles/.zshenv ~/.zshenv
+ln -sf ~/dotfiles/.zshrc ~/.zshrc
 brew install --cask dotnet-sdk
 brew install --cask wezterm
 brew install --cask blender
