@@ -16,23 +16,20 @@
 # You can also pretty-print and page through the documentation for configuration
 # options using:
 #     config nu --doc | nu-highlight | less -R
+use std/util "path add"
+if ($nu.os-info.name == "macos") {
+    $env.HOMEBREW_PREFIX = "/opt/homebrew"
+    path add [
+        "/opt/homebrew/bin"
+        ($nu.home-dir | path join ".cargo" "bin")
+        ($nu.home-dir | path join ".unity" "bin")
+        ($nu.home-dir | path join ".local" "bin")
+    ]
+}
+$env.EDITOR = "nvim"
+$env.buffer_editor = "nvim"
 $env.config = { show_banner: false }
 $env.config.shell_integration.osc133 = false
-def "update-all" [] {
-    git -C ("~/dotfiles" | path expand) pull
-    if ($nu.os-info.name == "windows") {
-      scoop update
-      scoop update "*"
-      scoop cleanup "*"
-    } else if ($nu.os-info.name == "macos") {
-      brew update
-      brew upgrade
-      brew cleanup
-    }
-    if (which uv | is-not-empty) {
-        uv tool upgrade --all
-    }
-}
 let autoload_dir = ($nu.data-dir | path join "vendor/autoload")
 mkdir $autoload_dir
 if (which starship | is-not-empty) {
@@ -43,4 +40,19 @@ if (which zoxide | is-not-empty) {
 }
 if (which mise | is-not-empty) {
   ^mise activate nu | save -f ($autoload_dir | path join "mise.nu")
+}
+def "update-all" [] {
+    ^git -C ($nu.home-dir | path join "dotfiles") pull
+    if ($nu.os-info.name == "windows") {
+      ^scoop update
+      ^scoop update "*"
+      ^scoop cleanup "*"
+    } else if ($nu.os-info.name == "macos") {
+      ^brew update
+      ^brew upgrade
+      ^brew cleanup
+    }
+    if (which uv | is-not-empty) {
+        uv tool upgrade --all
+    }
 }

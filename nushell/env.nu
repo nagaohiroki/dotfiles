@@ -16,15 +16,3 @@
 #
 # You can remove these comments if you want or leave
 # them for future reference.
-use std/util "path add"
-if ($nu.os-info.name == "macos") {
-    $env.HOMEBREW_PREFIX = "/opt/homebrew"
-    path add [
-        "/opt/homebrew/bin"
-        ($nu.home-dir | path join ".cargo" "bin")
-        ($nu.home-dir | path join ".unity" "bin")
-        ($nu.home-dir | path join ".local" "bin")
-    ]
-}
-$env.EDITOR = "nvim"
-$env.buffer_editor = "nvim"
