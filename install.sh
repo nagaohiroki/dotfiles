@@ -17,4 +17,3 @@ brew install zoxide
 brew install fzf
 brew install fd
 uv tool install basedpyright
-uv tool install ruff

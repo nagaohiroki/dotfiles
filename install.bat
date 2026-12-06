@@ -14,4 +14,3 @@ call scoop install fzf
 call scoop install zoxide
 call scoop install fd
 call uv tool install basedpyright
-call uv tool install ruff
