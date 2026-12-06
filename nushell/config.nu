@@ -23,6 +23,7 @@ if ($nu.os-info.name == "macos") {
         "/opt/homebrew/bin"
         ($nu.home-dir | path join ".cargo" "bin")
         ($nu.home-dir | path join ".unity" "bin")
+        ($nu.home-dir | path join ".local" "bin")
     ]
 }
 
