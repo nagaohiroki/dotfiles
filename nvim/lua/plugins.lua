@@ -80,7 +80,7 @@ return {
     "mason-org/mason-lspconfig.nvim",
     dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
     event = "VeryLazy",
-    opts = { ensure_installed = { "lua_ls", "clangd", "marksman", "taplo", "rust_analyzer", "wgsl_analyzer" } },
+    opts = { ensure_installed = { "lua_ls", "clangd", "marksman", "taplo", "rust_analyzer", "wgsl_analyzer", "ruff" } },
   },
   {
     "mason-org/mason.nvim",

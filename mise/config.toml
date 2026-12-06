@@ -1,10 +1,10 @@
 [tools]
-uv = "latest"
 neovim = "latest"
 starship = "latest"
 ripgrep = "latest"
 zoxide = "latest"
 fzf = "latest"
 fd = "latest"
-"pipx:ruff" = "latest"
+uv = "latest"
+ruff = "latest"
 "pipx:basedpyright" = "latest"
