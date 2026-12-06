@@ -126,7 +126,7 @@ vim.lsp.config("roslyn", {
   filetypes = { "cs" },
   capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = false } } }
 })
-vim.lsp.enable({ "basedpyright" })
+vim.lsp.enable({ "basedpyright", "nushell" })
 require("vim._core.ui2").enable({})
 local lazypath = vim.fs.joinpath(vim.fn.stdpath("data"), "lazy", "lazy.nvim")
 if not vim.uv.fs_stat(lazypath) then
