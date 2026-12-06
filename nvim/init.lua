@@ -84,15 +84,6 @@ vim.api.nvim_create_autocmd("BufRead",
       end
     end
   })
-vim.filetype.add({
-  usf = "hlsl",
-  ush = "hlsl",
-  cginc = "hlsl",
-  shader = "hlsl",
-  glslinc = "hlsl",
-  fx = "hlsl",
-  hlsl = "hlsl"
-})
 vim.api.nvim_create_autocmd("LspAttach", {
   group = loading,
   callback = function(ev)
@@ -116,16 +107,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
   end
 })
+vim.filetype.add({
+  usf = "hlsl",
+  ush = "hlsl",
+  cginc = "hlsl",
+  shader = "hlsl",
+  glslinc = "hlsl",
+  fx = "hlsl",
+  hlsl = "hlsl"
+})
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
 vim.keymap.set({ "n", "v" }, "<C-p>", '"0p')
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-R><C-W>\>//g<Left><Left>]])
 vim.keymap.set("n", "<leader>g", vim.lsp.buf.definition)
 vim.keymap.set("n", "<leader>u", vim.lsp.buf.references)
-vim.lsp.config("clangd", { filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto", "hlsl" }, })
-vim.lsp.config("roslyn", {
-  filetypes = { "cs" },
-  capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = false } } }
-})
 vim.lsp.enable({ "basedpyright", "nushell" })
 require("vim._core.ui2").enable({})
 local lazypath = vim.fs.joinpath(vim.fn.stdpath("data"), "lazy", "lazy.nvim")
