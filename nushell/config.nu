@@ -23,7 +23,6 @@ if ($nu.os-info.name == "macos") {
         "/opt/homebrew/bin"
         ($nu.home-dir | path join ".cargo" "bin")
         ($nu.home-dir | path join ".unity" "bin")
-        ($nu.home-dir | path join ".local" "bin")
     ]
 }
 
@@ -48,16 +47,21 @@ def refresh-init [] {
 def update-all [] {
     ^git -C ($nu.home-dir | path join "dotfiles") pull
     if ($nu.os-info.name == "windows") {
-      ^scoop update
-      ^scoop update "*"
-      ^scoop cleanup "*"
+        if (which scoop | is-not-empty) {
+            ^scoop update
+            ^scoop update "*"
+            ^scoop cleanup "*"
+        }
     } else if ($nu.os-info.name == "macos") {
-      ^brew update
-      ^brew upgrade
-      ^brew cleanup
+        if (which brew | is-not-empty) {
+            ^brew update
+            ^brew upgrade
+            ^brew cleanup
+        }
     }
-    if (which uv | is-not-empty) {
-        uv tool upgrade --all
+    if (which mise | is-not-empty) {
+        ^mise upgrade
+        ^mise prune
     }
 }
 
