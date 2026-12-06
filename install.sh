@@ -10,3 +10,4 @@ brew install git
 brew install nushell
 brew install rustup
 brew install mise
+mise install

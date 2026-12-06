@@ -8,3 +8,4 @@ call scoop install blender
 call scoop install krita
 call scoop install wezterm-nightly
 call scoop install mise
+call mise install
