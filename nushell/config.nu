@@ -18,13 +18,13 @@
 #     config nu --doc | nu-highlight | less -R
 use std/util "path add"
 if ($nu.os-info.name == "macos") {
-    $env.HOMEBREW_PREFIX = "/opt/homebrew"
-    path add [
-        "/opt/homebrew/bin"
-        ($nu.home-dir | path join ".cargo" "bin")
-        ($nu.home-dir | path join ".unity" "bin")
-        ($nu.home-dir | path join ".local" "bin")
-    ]
+  $env.HOMEBREW_PREFIX = "/opt/homebrew"
+  path add [
+    "/opt/homebrew/bin"
+    ($nu.home-dir | path join ".cargo" "bin")
+    ($nu.home-dir | path join ".unity" "bin")
+    ($nu.home-dir | path join ".local" "bin")
+  ]
 }
 
 $env.EDITOR = "nvim"
@@ -32,36 +32,39 @@ $env.buffer_editor = "nvim"
 $env.config = { show_banner: false }
 
 def refresh-init [] {
-    let autoload_dir = ($nu.data-dir | path join "vendor" "autoload")
-    mkdir $autoload_dir
-    if (which starship | is-not-empty) {
-      ^starship init nu | save -f ($autoload_dir | path join "starship.nu")
-    }
-    if (which zoxide | is-not-empty) {
-      ^zoxide init nushell | save -f ($autoload_dir | path join "zoxide.nu")
-    }
+  let dir = ($nu.data-dir | path join "vendor" "autoload")
+  if ($dir| path exists) {
+    rm -r $dir
+  }
+  mkdir $dir
+  if (which starship | is-not-empty) {
+    ^starship init nu | save -f ($dir | path join "starship.nu")
+  }
+  if (which zoxide | is-not-empty) {
+    ^zoxide init nushell | save -f ($dir | path join "zoxide.nu")
+  }
 }
 
 def update-all [] {
-    ^git -C ($nu.home-dir | path join "dotfiles") pull
-    if ($nu.os-info.name == "windows") {
-        if (which scoop | is-not-empty) {
-            ^scoop update
-            ^scoop update "*"
-            ^scoop cleanup "*"
-        }
-    } else if ($nu.os-info.name == "macos") {
-        if (which brew | is-not-empty) {
-            ^brew update
-            ^brew upgrade
-            ^brew cleanup
-        }
+  ^git -C ($nu.home-dir | path join "dotfiles") pull
+  if ($nu.os-info.name == "windows") {
+    if (which scoop | is-not-empty) {
+      ^scoop update
+      ^scoop update "*"
+      ^scoop cleanup "*" -k
     }
-    if (which uv | is-not-empty) {
-      ^uv tool upgrade basedpyright
+  } else if ($nu.os-info.name == "macos") {
+    if (which brew | is-not-empty) {
+      ^brew update
+      ^brew upgrade
+      ^brew cleanup --prune=all
     }
+  }
+  if (which uv | is-not-empty) {
+    ^uv tool upgrade --all
+  }
 }
 
 if not ($nu.data-dir | path join "vendor" "autoload" | path exists) {
-    refresh-init
+  refresh-init
 }
