@@ -58,7 +58,7 @@ def update-all [] {
         }
     }
     if (which uv | is-not-empty) {
-      ^uv tool upgrade
+      ^uv tool upgrade basedpyright
     }
 }
 
