@@ -14,3 +14,4 @@ call scoop install ripgrep
 call scoop install starship
 call scoop install fd
 call scoop install zoxide
+call uv tool install basedpyright

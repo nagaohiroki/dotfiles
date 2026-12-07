@@ -16,3 +16,4 @@ brew install ripgrep
 brew install starship
 brew install fd
 brew install zoxide
+uv tool install basedpyright
