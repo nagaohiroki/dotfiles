@@ -9,5 +9,10 @@ brew install --cask krita
 brew install git
 brew install nushell
 brew install rustup
-brew install mise
-mise install
+brew install neovim
+brew install uv
+brew install fzf
+brew install ripgrep
+brew install starship
+brew install fd
+brew install zoxide

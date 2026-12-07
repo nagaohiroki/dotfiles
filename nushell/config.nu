@@ -39,9 +39,6 @@ def refresh-init [] {
     if (which zoxide | is-not-empty) {
       ^zoxide init nushell | save -f ($autoload_dir | path join "zoxide.nu")
     }
-    if (which mise | is-not-empty) {
-      ^mise activate nu | save -f ($autoload_dir | path join "mise.nu")
-    }
 }
 
 def update-all [] {
@@ -59,9 +56,8 @@ def update-all [] {
             ^brew cleanup
         }
     }
-    if (which mise | is-not-empty) {
-        ^mise upgrade
-        ^mise prune
+    if (which uv | is-not-empty) {
+      ^uv tool upgrade
     }
 }
 

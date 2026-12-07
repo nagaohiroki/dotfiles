@@ -1,9 +1,0 @@
-[tools]
-neovim = "latest"
-starship = "latest"
-ripgrep = "latest"
-zoxide = "latest"
-fzf = "latest"
-fd = "latest"
-uv = "latest"
-"pipx:basedpyright" = "latest"

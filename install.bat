@@ -7,5 +7,10 @@ call scoop install rustup
 call scoop install blender
 call scoop install krita
 call scoop install wezterm-nightly
-call scoop install mise
-call mise install
+call scoop install neovim
+call scoop install uv
+call scoop install fzf
+call scoop install ripgrep
+call scoop install starship
+call scoop install fd
+call scoop install zoxide
