@@ -41,4 +41,10 @@ config.keys =
   { key = "DownArrow",  mods = "ALT",  action = window_resize(0, add_size) },
   { key = " ",          mods = "CTRL", action = wezterm.action.SendKey({ key = " ", mods = "CTRL" }) },
 }
+wezterm.on("user-var-changed", function(window, pane, name, value)
+  if name == "nvim_raise" then
+    pane:activate()
+    window:focus()
+  end
+end)
 return config
