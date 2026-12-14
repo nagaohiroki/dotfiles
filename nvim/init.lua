@@ -1,4 +1,5 @@
-if require("singleton").setup() then return end
+-- if require("singleton").setup() then return end
+require("singleproc").setup()
 vim.g.mapleader = " "
 vim.opt.writebackup = false
 vim.opt.swapfile = false
