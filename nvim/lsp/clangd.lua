@@ -1,3 +1,3 @@
 return {
-	filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto", "hlsl" }
+  filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto", "hlsl" }
 }
