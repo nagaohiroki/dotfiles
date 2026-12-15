@@ -1,4 +1,3 @@
--- if require("singleton").setup() then return end
 require("singleproc").setup()
 vim.g.mapleader = " "
 vim.opt.writebackup = false
@@ -83,28 +82,26 @@ vim.api.nvim_create_autocmd("BufRead",
       end
     end
   })
+local format_group = vim.api.nvim_create_augroup("LspFormatOnSave", { clear = true })
 vim.api.nvim_create_autocmd("LspAttach", {
   group = loading,
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client == nil then return end
-    if client:supports_method("textDocument/formatting") then
-      vim.api.nvim_create_autocmd("BufWritePre",
-        {
-          buffer = ev.buf,
-          callback = function()
-            local view = vim.fn.winsaveview()
-            vim.lsp.buf.format({
-              bufnr = ev.buf,
-              id = client.id,
-              async = false,
-              timeout_ms = 1000
-            })
-            vim.fn.winrestview(view)
-          end,
+  callback = function(args)
+    vim.api.nvim_clear_autocmds({ group = format_group, buffer = args.buf })
+    vim.api.nvim_create_autocmd("BufWritePre", {
+      group = format_group,
+      buffer = args.buf,
+      callback = function()
+        local method = "textDocument/formatting"
+        local clients = vim.lsp.get_clients({ bufnr = args.buf, method = method, })
+        if #clients == 0 then return end
+        vim.lsp.buf.format({
+          bufnr = args.buf,
+          timeout_ms = 2000,
+          filter = function(c) return c:supports_method(method, args.buf) end,
         })
-    end
-  end
+      end,
+    })
+  end,
 })
 vim.filetype.add({
   usf = "hlsl",
